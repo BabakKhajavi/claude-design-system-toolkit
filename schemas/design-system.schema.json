@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design System Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "framework",
+    "router",
+    "language",
+    "styling",
+    "architecture",
+    "project",
+    "theming",
+    "tokens",
+    "storybook",
+    "testing",
+    "accessibility"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "framework": {
+      "enum": ["react", "nextjs"]
+    },
+    "router": {
+      "enum": ["none", "pages", "app", "hybrid"]
+    },
+    "language": {
+      "const": "typescript"
+    },
+    "styling": {
+      "enum": ["mui", "css-modules"]
+    },
+    "architecture": {
+      "enum": ["atomic", "flat"]
+    },
+    "project": {
+      "type": "object",
+      "required": ["type", "root"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["application", "monorepo", "standalone-package"]
+        },
+        "root": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "theming": {
+      "type": "object",
+      "required": ["strategy"],
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "enum": ["single", "light-dark", "multi-brand"]
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["strategy"],
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "const": "three-layer"
+        }
+      }
+    },
+    "storybook": {
+      "type": "object",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "testing": {
+      "type": "object",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "framework": {
+          "enum": ["jest", "vitest"]
+        },
+        "library": {
+          "const": "react-testing-library"
+        }
+      },
+      "if": {
+        "properties": {
+          "enabled": { "const": true }
+        }
+      },
+      "then": {
+        "required": ["framework", "library"]
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "required": ["enabled", "standard"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "standard": {
+          "enum": ["WCAG-2.1-AA", "WCAG-2.2-AA"]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "framework": { "const": "react" }
+        }
+      },
+      "then": {
+        "properties": {
+          "router": { "const": "none" }
+        }
+      },
+      "else": {
+        "properties": {
+          "router": {
+            "enum": ["pages", "app", "hybrid"]
+          }
+        }
+      }
+    }
+  ]
+}

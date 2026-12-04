@@ -1,0 +1,58 @@
+export const primitiveTokens = Object.freeze({
+  colors: Object.freeze({
+    white: "#ffffff",
+    slate50: "#f8fafc",
+    slate500: "#64748b",
+    slate600: "#475569",
+    slate700: "#334155",
+    slate900: "#0f172a",
+    blue700: "#1d4ed8",
+    sky800: "#075985",
+    red800: "#991b1b",
+    amber800: "#92400e",
+    green800: "#166534",
+  }),
+  spacing: Object.freeze({
+    none: "0",
+    xs: "0.25rem",
+    sm: "0.5rem",
+    md: "1rem",
+    lg: "1.5rem",
+    xl: "2rem",
+    xxl: "3rem",
+  }),
+  typography: Object.freeze({
+    fontFamily: Object.freeze({
+      sans: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+      mono: 'ui-monospace, "SFMono-Regular", Consolas, monospace',
+    }),
+    fontSize: Object.freeze({
+      sm: "0.875rem",
+      base: "1rem",
+      lg: "1.25rem",
+      xl: "1.5rem",
+      xxl: "2rem",
+    }),
+    fontWeight: Object.freeze({ regular: 400, medium: 500, semibold: 600, bold: 700 }),
+    lineHeight: Object.freeze({ tight: 1.25, normal: 1.5, relaxed: 1.75 }),
+  }),
+  breakpoints: Object.freeze({
+    sm: "36rem",
+    md: "48rem",
+    lg: "64rem",
+    xl: "80rem",
+  }),
+  shadows: Object.freeze({
+    none: "none",
+    low: "0 1px 2px rgb(15 23 42 / 12%)",
+    medium: "0 4px 12px rgb(15 23 42 / 16%)",
+    high: "0 12px 24px rgb(15 23 42 / 20%)",
+  }),
+  borderRadius: Object.freeze({
+    none: "0",
+    sm: "0.25rem",
+    md: "0.5rem",
+    lg: "1rem",
+    full: "9999px",
+  }),
+});

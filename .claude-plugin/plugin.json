@@ -1,0 +1,6 @@
+{
+  "name": "design-system",
+  "version": "0.1.0",
+  "description": "AI-powered toolkit for generating and maintaining enterprise-ready design systems.",
+  "keywords": ["design-system", "frontend", "react", "typescript", "mui"]
+}

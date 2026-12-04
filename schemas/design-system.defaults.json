@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "framework": "react",
+  "router": "none",
+  "language": "typescript",
+  "styling": "mui",
+  "architecture": "atomic",
+  "project": {
+    "type": "application",
+    "root": "src/design-system"
+  },
+  "theming": {
+    "strategy": "single"
+  },
+  "tokens": {
+    "strategy": "three-layer"
+  },
+  "storybook": {
+    "enabled": true
+  },
+  "testing": {
+    "enabled": true,
+    "framework": "vitest",
+    "library": "react-testing-library"
+  },
+  "accessibility": {
+    "enabled": true,
+    "standard": "WCAG-2.2-AA"
+  }
+}
