@@ -1,0 +1,14 @@
+{
+  "name": "design-system-toolkit",
+  "owner": {
+    "name": "BabakKhajavi"
+  },
+  "description": "Claude Code tools for scaffolding and maintaining React and Next.js design systems.",
+  "plugins": [
+    {
+      "name": "design-system",
+      "description": "AI-powered toolkit for generating and maintaining enterprise-ready design systems.",
+      "source": "./"
+    }
+  ]
+}
