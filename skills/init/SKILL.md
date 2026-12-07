@@ -137,7 +137,9 @@ Use the AskUserQuestion tool for interactive selections when available. Otherwis
 
 Ask at most four questions per AskUserQuestion call. When more choices are needed, wait for the current answers and ask the remaining questions in a separate call. Only ask follow-up questions about the testing framework or accessibility standard when the corresponding feature is enabled.
 
-Do not ask questions whose answers are already reliably detected, unless the developer needs to make an architectural choice.
+Use detected facts for fields such as framework, router, and language. Treat detected styling and Storybook setup as evidence for recommendations.
+
+On a first run, ask the developer to choose both the styling system and whether to enable Storybook, unless they explicitly supplied those choices in this run. Put these questions in the first batch. Include both choices even when the project already uses a supported styling system or has Storybook installed. If either answer is missing or declined, ask for the missing choice before presenting the proposal. Never carry over unsaved preferences from an earlier run.
 
 ### Styling System
 
@@ -145,6 +147,10 @@ Do not ask questions whose answers are already reliably detected, unless the dev
 - CSS Modules
 
 Recommend the existing styling system when compatible.
+
+### Design Tokens
+
+Tell the developer that the configuration uses three-layer design tokens: primitives, semantic tokens, and component tokens. The schema supports this single strategy, so present it as a fixed convention without a selection prompt. Include it in the proposed settings summary.
 
 ### Component Architecture
 
@@ -161,6 +167,8 @@ Recommend the existing styling system when compatible.
 
 - Enabled (default)
 - Disabled
+
+Show whether Storybook was detected when asking. This choice controls whether scaffold sets up or reuses Storybook for the design system.
 
 ### Unit Testing
 
