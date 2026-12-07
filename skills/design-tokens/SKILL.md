@@ -44,6 +44,10 @@ Create only missing token modules and their parent directories. Extend compatibl
 
 ## Apply the configured theme strategy
 
+Read `tokens.branding` when present. With `existing`, reuse the selected `existingSource` from the inspected repository, or its active palette when no source was specified. With `defaults`, use toolkit values for new token foundations while preserving existing definitions. With `custom`, use the saved overrides for new or missing definitions. If a saved value conflicts with existing branding, report the conflict for developer review before editing. Configurations without `tokens.branding` use the existing discovery and fallback behavior.
+
+For custom overrides, define each new raw color once in primitives and reference it from the corresponding semantic role. Compose global colors, global mode colors, brand colors, then brand mode colors, with later layers taking precedence. Expose the resolved palettes and brand identifiers through the token layer for the selected styling skill and Storybook.
+
 Use a shared semantic contract across palettes. Reuse the existing theme composition pattern or the template's `createSemanticTokens` API. Keep palette overrides as typed maps of semantic roles to primitive references, and preserve existing precedence.
 
 - `single` — expose one default semantic palette using the customer's mappings where available.

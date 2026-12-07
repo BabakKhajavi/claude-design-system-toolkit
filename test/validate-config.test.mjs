@@ -52,6 +52,32 @@ test("rejects framework and router mismatches", () => {
   }
 });
 
+test("validates optional branding choices in the source and bundled validators", async () => {
+  const { validateConfig: validateBundledConfig } = await import("../dist/validate-config.mjs");
+  const examples = [
+    [{ source: "existing" }, true],
+    [{ source: "existing", existingSource: "src/theme/palette.ts" }, true],
+    [{ source: "defaults" }, true],
+    [{
+      source: "custom",
+      colors: { primary: "#23534f" },
+      modes: { dark: { background: "#111" } },
+      brands: { example: { modes: { light: { secondary: "#456789" } } } },
+    }, true],
+    [{ source: "custom" }, false],
+    [{ source: "defaults", colors: { primary: "#23534f" } }, false],
+    [{ source: "defaults", existingSource: "src/theme/palette.ts" }, false],
+    [{ source: "custom", colors: { primary: "blue" } }, false],
+    [{ source: "custom", colors: { unknownRole: "#23534f" } }, false],
+    [{ source: "custom", brands: { "bad brand": { colors: { primary: "#23534f" } } } }, false],
+  ];
+  for (const validate of [validateConfig, validateBundledConfig]) {
+    for (const [branding, valid] of examples) {
+      assert.equal(validate({ ...defaults, tokens: { ...defaults.tokens, branding } }).valid, valid);
+    }
+  }
+});
+
 test("contains project roots and symlink chains within the repository", t => {
   const { directory, repositoryRoot } = fixture(t);
   const outside = path.join(directory, "outside");

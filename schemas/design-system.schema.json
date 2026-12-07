@@ -67,6 +67,47 @@
       "properties": {
         "strategy": {
           "const": "three-layer"
+        },
+        "branding": {
+          "type": "object",
+          "required": ["source"],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": ["existing", "defaults", "custom"]
+            },
+            "existingSource": { "type": "string", "minLength": 1 },
+            "colors": { "$ref": "#/$defs/colorOverrides" },
+            "modes": { "$ref": "#/$defs/modeOverrides" },
+            "brands": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "colors": { "$ref": "#/$defs/colorOverrides" },
+                  "modes": { "$ref": "#/$defs/modeOverrides" }
+                }
+              }
+            }
+          },
+          "if": { "properties": { "source": { "const": "custom" } } },
+          "then": {
+            "properties": { "existingSource": false },
+            "anyOf": [
+              { "required": ["colors"] },
+              { "required": ["modes"] },
+              { "required": ["brands"] }
+            ]
+          },
+          "else": {
+            "properties": { "colors": false, "modes": false, "brands": false },
+            "if": { "properties": { "source": { "const": "defaults" } } },
+            "then": { "properties": { "existingSource": false } }
+          }
         }
       }
     },
@@ -115,6 +156,32 @@
         "standard": {
           "enum": ["WCAG-2.1-AA", "WCAG-2.2-AA"]
         }
+      }
+    }
+  },
+  "$defs": {
+    "colorOverrides": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "primary", "onPrimary", "secondary", "onSecondary", "background",
+          "surface", "text", "textMuted", "border", "focusRing", "error",
+          "onError", "warning", "onWarning", "success", "onSuccess", "info", "onInfo"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$"
+      }
+    },
+    "modeOverrides": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "light": { "$ref": "#/$defs/colorOverrides" },
+        "dark": { "$ref": "#/$defs/colorOverrides" }
       }
     }
   },

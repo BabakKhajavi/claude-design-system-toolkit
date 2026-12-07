@@ -139,7 +139,15 @@ Ask at most four questions per AskUserQuestion call. When more choices are neede
 
 Use detected facts for fields such as framework, router, and language. Treat detected styling and Storybook setup as evidence for recommendations.
 
-On a first run, ask the developer to choose both the styling system and whether to enable Storybook, unless they explicitly supplied those choices in this run. Put these questions in the first batch. Include both choices even when the project already uses a supported styling system or has Storybook installed. If either answer is missing or declined, ask for the missing choice before presenting the proposal. Never carry over unsaved preferences from an earlier run.
+On a first run, collect every applicable choice below before showing a proposal. An explicit answer from this run counts. Project findings, defaults, unsaved answers from earlier runs, and dismissed prompts do not count as answers. Offer a recommended option for each choice. If an answer is missing, ask again or stop if the developer cancels.
+
+Use this order for first-run questions:
+
+1. Styling system, component architecture, theming strategy, and Storybook.
+2. Design system location, branding and color tokens, unit testing, and accessibility validation.
+3. Follow-ups for any custom location or branding, and the testing framework and accessibility standard when enabled. Ask in batches of at most four and wait for each batch.
+
+Confirm the target workspace when applicable. Classify the detected project as an application, monorepo, or standalone package and ask the developer to resolve any ambiguity. Identify fixed schema settings such as TypeScript, React Testing Library when testing is enabled, and the three-layer token strategy in the summary.
 
 ### Styling System
 
@@ -151,6 +159,12 @@ Recommend the existing styling system when compatible.
 ### Design Tokens
 
 Tell the developer that the configuration uses three-layer design tokens: primitives, semantic tokens, and component tokens. The schema supports this single strategy, so present it as a fixed convention without a selection prompt. Include it in the proposed settings summary.
+
+Ask which palette source to use. Offer **Reuse existing branding** when found, **Use toolkit defaults**, and **Provide brand colors**. Record the decision as `tokens.branding.source` using `existing`, `defaults`, or `custom`.
+
+For custom branding, ask for primary and any other semantic colors to override as hex values. For light/dark, ask which colors vary by mode. For multi-brand, ask for intended brand identifiers and the colors for each brand and applicable mode, or which existing brand definitions to reuse. Ask explicitly which remaining roles or palettes may inherit defaults. Save supplied overrides under `tokens.branding.colors`, `modes`, or `brands` as appropriate. Explain that scaffold will apply the choices when it generates or integrates tokens.
+
+When multi-brand is selected, confirm whether to reuse existing brand definitions, supply new ones, or defer named brands and start with the toolkit palette. When the developer chooses existing branding, confirm the palette or token source if there is more than one candidate, and record the chosen repository-relative path or palette identifier in `tokens.branding.existingSource`. Describe any deferred work in the proposal.
 
 ### Component Architecture
 
@@ -207,7 +221,7 @@ Use the following defaults:
 
 Preserve existing design system locations when appropriate.
 
-Allow the developer to override the recommended location.
+Ask the developer to choose the recommended location or enter a custom repository-relative path. Get the choice before presenting the proposal. For a monorepo, clarify that the selected path is the package root and scaffold adds `src/` inside it.
 
 Store the location relative to the configuration file's repository root.
 
@@ -321,6 +335,7 @@ Display a concise initialization summary containing:
 - Component architecture
 - Design system location
 - Theming strategy
+- Branding source and custom brand or mode colors, when supplied
 - Storybook status
 - Testing status
 - Accessibility status
