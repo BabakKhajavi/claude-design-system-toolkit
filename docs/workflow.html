@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System Toolkit workflow</title>
+  <style>
+    :root { color-scheme: light dark; --ink: CanvasText; --paper: Canvas; --line: color-mix(in srgb, CanvasText 30%, Canvas); --accent: light-dark(#23534f, #a5ddd4); --wash: color-mix(in srgb, var(--accent) 8%, Canvas); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 82rem; margin: auto; padding: clamp(1rem, 4vw, 3.5rem); }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 .65rem; }
+    h2, p { margin: 0; }
+    h2 { font-size: 1.2rem; }
+    code { overflow-wrap: anywhere; }
+    .intro { margin-bottom: 1.75rem; }
+    .workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    .stage { position: relative; border-top: 3px solid var(--accent); padding-top: .75rem; min-width: 0; }
+    .stage:not(:last-child)::after { content: "→"; position: absolute; top: .55rem; right: -1.65rem; color: var(--accent); }
+    .command { display: block; color: var(--accent); margin: .2rem 0 1rem; }
+    .steps { list-style: none; padding: 0; margin: 0; }
+    .steps > li { border: 1px solid var(--line); border-radius: .6rem; padding: .65rem .8rem; position: relative; }
+    .steps > li + li { margin-top: 1.35rem; }
+    .steps > li + li::before { content: "↓"; position: absolute; top: -1.45rem; left: 50%; transform: translateX(-50%); color: var(--accent); }
+    .steps > .decision { background: var(--wash); border-style: dashed; }
+    .branch { display: block; margin-top: .35rem; font-size: .875rem; }
+    .note { margin-top: 1.6rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+    @media (max-width: 55rem) {
+      .workflow { grid-template-columns: 1fr; gap: 2.6rem; }
+      .stage:not(:last-child)::after { content: "↓"; top: auto; bottom: -2rem; right: 50%; }
+    }
+    @media print { main { padding: 0; } .stage, .steps > li { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Design System Toolkit workflow</h1>
+  <p class="intro">Run each command explicitly. Initialize and scaffold the project first, then create components as needed.</p>
+  <div class="workflow">
+    <section class="stage" aria-labelledby="init">
+      <h2 id="init">1. Initialize</h2>
+      <code class="command">/design-system:init</code>
+      <ol class="steps">
+        <li>Inspect the repository and select a workspace if needed.</li>
+        <li>Resolve framework, architecture, styling, theme, and tooling preferences. Validate any existing configuration before reuse.</li>
+        <li>Validate the proposed configuration in a temporary file outside the repository.</li>
+        <li class="decision"><strong>Approve the configuration?</strong><span class="branch">Yes ↓ Save it. No → Stop before writing.</span></li>
+        <li>Save <code>design-system.config.json</code> and validate the saved file.</li>
+      </ol>
+    </section>
+    <section class="stage" aria-labelledby="scaffold">
+      <h2 id="scaffold">2. Scaffold</h2>
+      <code class="command">/design-system:scaffold</code>
+      <ol class="steps">
+        <li>Validate the configuration, inspect the repository, and dry-run the scaffolder.<span class="branch">Missing config → Run <code>init</code>.</span></li>
+        <li>Preview files, dependencies, and integration changes.</li>
+        <li class="decision"><strong>Approve the scaffold plan?</strong><span class="branch">Yes ↓ Apply it. No → Stop before writing.</span></li>
+        <li>Create the structure and install missing compatible dependencies.</li>
+        <li>Build the primitive, semantic, and component token layers.</li>
+        <li class="decision"><strong>Use the configured styling system.</strong><span class="branch">MUI → Token-backed theme.<br>CSS Modules → Token-derived stylesheet.</span></li>
+        <li>Wire the theme provider for the framework and router.</li>
+        <li>Set up testing and Storybook if enabled, update exports, and run available checks.</li>
+      </ol>
+    </section>
+    <section class="stage" aria-labelledby="component">
+      <h2 id="component">3. Create a component</h2>
+      <code class="command">/design-system:create-component</code>
+      <ol class="steps">
+        <li>Pass a natural-language component request. Validate the configuration and verify the scaffold.<span class="branch">Incomplete foundation → Run <code>scaffold</code>.</span></li>
+        <li class="decision"><strong>Does an equivalent component exist?</strong><span class="branch">Yes → Show how to reuse it. No ↓ Plan a new component.</span></li>
+        <li>Propose the API, reusable pieces, and Atomic Design or flat location.</li>
+        <li class="decision"><strong>Approve the API and file changes?</strong><span class="branch">Yes ↓ Generate it. No → Stop before writing.</span></li>
+        <li>Generate the typed, accessible component using the selected styling skill.</li>
+        <li>Add tests and stories if enabled and update public exports.</li>
+        <li>Run available checks and report usage, changes, and results.</li>
+      </ol>
+    </section>
+  </div>
+  <p class="note">A blocking failure stops dependent steps. The workflow reports the failure and any changes already made.</p>
+</main>
+</body>
+</html>
