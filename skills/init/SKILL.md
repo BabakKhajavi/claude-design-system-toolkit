@@ -38,7 +38,7 @@ Require exit code 0 and a JSON result with `valid: true`. If validation fails, u
 
 ## 2. Inspect the Target Project
 
-Run the inspector in its own tool call so its exit status reflects inspection.
+Run the inspector exactly as shown in its own tool call. Use its exit status to decide whether inspection failed. Keep optional file checks and output truncation out of this call.
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/inspect-project.mjs" "$(pwd)"
@@ -94,6 +94,7 @@ fi
 ```
 
 On a first run, continue to the project summary and collect preferences for a new configuration.
+Use the check above for this optional file. Avoid `ls` since a missing file makes it exit with an error.
 
 If found:
 
@@ -130,7 +131,7 @@ Clearly distinguish detected facts from recommendations.
 
 Use the AskUserQuestion tool for interactive selections when available. Otherwise, ask through the conversation.
 
-Group related questions where appropriate.
+Ask at most four questions per AskUserQuestion call. When more choices are needed, wait for the current answers and ask the remaining questions in a separate call. Only ask follow-up questions about the testing framework or accessibility standard when the corresponding feature is enabled.
 
 Do not ask questions whose answers are already reliably detected, unless the developer needs to make an architectural choice.
 
