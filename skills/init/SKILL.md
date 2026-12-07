@@ -315,6 +315,12 @@ Display a concise initialization summary containing:
 
 Report any unresolved compatibility concerns.
 
+After successful validation, end the summary with this next step:
+
+> Run `/design-system:scaffold` to preview the files, dependencies, and integration changes. Scaffold will ask for approval before applying them.
+
+Present the command for the developer to run.
+
 ## Safety Rules
 
 - Never overwrite existing files without approval.
