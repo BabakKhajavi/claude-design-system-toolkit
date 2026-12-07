@@ -100,9 +100,13 @@ If found:
 
 - Read the existing configuration and validate it using the bundled validator before reusing any of its decisions.
 - If it is invalid, report the errors and work with the developer to resolve them in a proposed correction. Validate that correction using the temporary-file procedure in step 9 before reusing it. Leave the existing file untouched until the developer explicitly approves a validated proposal.
-- Preserve existing decisions.
-- Ask whether to retain or update the configuration.
-- Never overwrite it without explicit approval.
+- If it is valid and compatible with the inspected target, summarize its current settings and offer one decision through AskUserQuestion. Present the same options in the conversation if the tool is unavailable.
+
+  - **Keep config and show scaffold command (Recommended)**. Keep the validated configuration as saved and end init by showing `/design-system:scaffold` as the next command. Explain that scaffold previews changes and asks for approval. Skip the preference questions and save approval because this choice makes no edits. The developer invokes scaffold separately.
+  - **Change settings**. Use the saved values as the starting point, ask which settings to change, then validate the updated proposal and request explicit approval before saving it.
+  - **Cancel**. End init without editing the file.
+
+- Surface any compatibility conflict before offering to continue to scaffold. Never overwrite the existing file without explicit approval.
 
 Resolve configuration using the following priority:
 
