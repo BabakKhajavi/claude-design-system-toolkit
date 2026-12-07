@@ -308,6 +308,7 @@ Report any unresolved compatibility concerns.
 
 - Never overwrite existing files without approval.
 - Never install or upgrade dependencies.
+- Never recommend changing the app's TypeScript version or ECMAScript target; record detected versions as facts only.
 - Never modify application entry points.
 - Never generate components, themes, or tokens.
 - Never create design system directories during this phase.
