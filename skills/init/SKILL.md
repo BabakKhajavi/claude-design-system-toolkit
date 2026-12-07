@@ -38,7 +38,7 @@ Require exit code 0 and a JSON result with `valid: true`. If validation fails, u
 
 ## 2. Inspect the Target Project
 
-Execute:
+Run the inspector in its own tool call so its exit status reflects inspection.
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/inspect-project.mjs" "$(pwd)"
@@ -83,7 +83,17 @@ Do not automatically migrate frameworks, styling systems, or dependencies.
 
 ## 4. Resolve Existing Configuration
 
-Check for an existing `design-system.config.json`.
+Check for `design-system.config.json` at the repository root, or workspace root for a monorepo. Set `config_file` to the absolute path and use this check in a separate tool call.
+
+```bash
+if [ -e "$config_file" ] || [ -L "$config_file" ]; then
+  printf '%s\n' 'Existing configuration found'
+else
+  printf '%s\n' 'First run with no existing configuration'
+fi
+```
+
+On a first run, continue to the project summary and collect preferences for a new configuration.
 
 If found:
 
