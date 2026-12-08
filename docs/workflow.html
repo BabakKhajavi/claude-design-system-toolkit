@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design System Toolkit workflow</title>
+  <title>Guild Frontend: AI-powered design system plugin for Claude Code</title>
   <style>
     :root { color-scheme: light dark; --ink: CanvasText; --paper: Canvas; --line: color-mix(in srgb, CanvasText 30%, Canvas); --accent: light-dark(#23534f, #a5ddd4); --wash: color-mix(in srgb, var(--accent) 8%, Canvas); }
     * { box-sizing: border-box; }
@@ -12,8 +12,19 @@
     h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 .65rem; }
     h2, p { margin: 0; }
     h2 { font-size: 1.2rem; }
+    .affiliation { color: var(--accent); font-size: clamp(1.15rem, 2.6vw, 1.65rem); font-weight: 600; margin-bottom: .45rem; }
+    .affiliation + .summary-list { margin-top: 1.25rem; }
+    .summary-list ul { margin: .45rem 0 1.5rem; padding-inline-start: 1.25rem; }
+    .summary-list li + li { margin-top: .25rem; }
     code { overflow-wrap: anywhere; }
-    .intro { margin-bottom: 1.75rem; }
+    .box-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; list-style: none; padding: 0; margin: .55rem 0 0; }
+    .box-grid > li { min-width: 0; border: 1px solid var(--line); border-radius: .55rem; background: var(--wash); padding: .6rem .75rem; }
+    .box-grid strong { display: block; }
+    .box-detail { display: block; font-size: .875rem; }
+    .installation .command { margin: .3rem 0 0; }
+    .overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0 2rem; }
+    .overview .box-grid { grid-template-columns: 1fr; }
+    .overview li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .65rem; }
     .workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
     .stage { position: relative; border-top: 3px solid var(--accent); padding-top: .75rem; min-width: 0; }
     .stage:not(:last-child)::after { content: "→"; position: absolute; top: .55rem; right: -1.65rem; color: var(--accent); }
@@ -26,16 +37,67 @@
     .branch { display: block; margin-top: .35rem; font-size: .875rem; }
     .note { margin-top: 1.6rem; padding-top: .85rem; border-top: 1px solid var(--line); }
     @media (max-width: 55rem) {
+      .overview { grid-template-columns: 1fr; gap: 1rem; }
       .workflow { grid-template-columns: 1fr; gap: 2.6rem; }
       .stage:not(:last-child)::after { content: "↓"; top: auto; bottom: -2rem; right: 50%; }
     }
+    @media (max-width: 32rem) { .box-grid { grid-template-columns: 1fr; } }
     @media print { main { padding: 0; } .stage, .steps > li { break-inside: avoid; } }
   </style>
 </head>
 <body>
 <main>
-  <h1>Design System Toolkit workflow</h1>
-  <p class="intro">Run each command explicitly. Initialize and scaffold the project first, then create components as needed.</p>
+  <h1>Guild Frontend: AI-powered design system plugin for Claude Code</h1>
+  <p class="affiliation">Future part of Kanon AI Domain</p>
+  <section class="summary-list" aria-labelledby="purpose">
+    <h2 id="purpose">Purpose and Impact</h2>
+    <ul>
+      <li><strong>Accelerate Project Delivery</strong> — Reduce repetitive engineering effort through AI-powered design system scaffolding and component generation.</li>
+      <li><strong>Standardize Frontend Architecture</strong> — Establish consistent, scalable, and maintainable design system patterns across React and Next.js projects.</li>
+      <li><strong>Reduce Technical Debt</strong> — Promote component reuse, centralized design tokens, and consistent implementation patterns.</li>
+      <li><strong>Ensure Visual and Brand Consistency</strong> — Maintain a unified user experience through centralized theming and multi-brand support.</li>
+      <li><strong>Improve Developer Productivity</strong> — Enable developers to focus on business requirements rather than repetitive infrastructure and component development.</li>
+      <li><strong>Accelerate Developer Onboarding</strong> — Provide standardized architecture, documented components, and established development conventions.</li>
+      <li><strong>Embed Quality and Accessibility</strong> — Integrate accessibility standards, automated testing, Storybook documentation, and validation into the development workflow.</li>
+      <li><strong>Support Enterprise Adoption</strong> — Respect existing project conventions, architectural decisions, and dependency compatibility.</li>
+      <li><strong>Maintain Developer Control</strong> — Ensure transparent, non-destructive AI-assisted development with developer approval before changes.</li>
+      <li><strong>Scale Engineering Best Practices</strong> — Make reusable frontend expertise available across teams and customer engagements.</li>
+    </ul>
+  </section>
+  <section class="installation" aria-labelledby="installation">
+    <h2 id="installation">Install in Claude Code</h2>
+    <ol class="box-grid" role="list">
+      <li><strong>1. Add marketplace</strong>
+        <code class="command">/plugin marketplace add BabakKhajavi/claude-design-system-toolkit</code>
+      </li>
+      <li><strong>2. Install plugin</strong>
+        <code class="command">/plugin install design-system@design-system-toolkit</code>
+      </li>
+    </ol>
+  </section>
+  <div class="overview">
+    <section aria-labelledby="architectures">
+      <h2 id="architectures">Works with</h2>
+      <ul class="box-grid" role="list">
+        <li><strong>React</strong></li>
+        <li><strong>Next.js</strong><span class="box-detail">App Router · Pages Router · Hybrid</span></li>
+        <li><strong>Monorepos</strong><span class="box-detail">React and Next.js workspaces</span></li>
+      </ul>
+    </section>
+    <section aria-labelledby="automated-setup">
+      <h2 id="automated-setup">Scaffold creates</h2>
+      <ul class="box-grid" role="list">
+        <li><strong>Design system folder structure</strong><span class="box-detail">Atomic Design or Flat</span></li>
+        <li><strong>Styling</strong><span class="box-detail">MUI or CSS Modules</span></li>
+        <li><strong>Theming</strong><span class="box-detail">App-wide provider · Single theme, light/dark, or multi-brand</span></li>
+        <li><strong>Brand colors</strong><span class="box-detail">Reuse your palette, choose toolkit defaults, or supply custom colors.</span></li>
+        <li><strong>Design tokens</strong><span class="box-detail">Shared color, spacing, and typography values for themes and components.</span></li>
+        <li><strong>Storybook</strong><span class="box-detail">Optional · Themed component previews</span></li>
+        <li><strong>Component testing</strong><span class="box-detail">Optional · Jest or Vitest with React Testing Library</span></li>
+        <li><strong>Accessibility checks</strong><span class="box-detail">Optional · axe checks against selected WCAG rules</span></li>
+      </ul>
+    </section>
+  </div>
   <div class="workflow">
     <section class="stage" aria-labelledby="init">
       <h2 id="init">1. Initialize</h2>
